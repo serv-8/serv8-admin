@@ -15,8 +15,13 @@
         "status": "published",
         "auth_mode": "staff",
         "oauth_defaults": {
-          "grant_types": ["authorization_code", "refresh_token"],
-          "response_types": ["code"],
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "response_types": [
+            "code"
+          ],
           "token_endpoint_auth_method": "none",
           "scopes": [
             "openid",
@@ -37,7 +42,12 @@
             "serv8:agent:binding:write",
             "serv8:agent:binding:promote",
             "serv8:agent:binding:demote",
-            "serv8:agent:binding:suspend"
+            "serv8:agent:binding:suspend",
+            "serv8:supplier:vendor:read",
+            "serv8:supplier:vendor:write",
+            "serv8:csi:improvement:read",
+            "serv8:csi:improvement:write",
+            "serv8:csi:finding:read"
           ],
           "consent_required": false
         }
