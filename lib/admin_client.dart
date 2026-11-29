@@ -63,6 +63,14 @@ class AdminClient {
     return CatalogItem.fromJson(_one(r));
   }
 
+  /// `POST /v1/items/{id}/lifecycle` - one step along `pipeline → live →
+  /// retired`. The service owns the transition table; the console only asks
+  /// for the next step, so an illegal move is the service's refusal to report.
+  Future<void> advanceLifecycle(String id) async {
+    final r = await _svc('catalog').post('/v1/items/$id/lifecycle');
+    _ensureOk(r);
+  }
+
   /// `POST /v1/items/{id}/retire`
   Future<void> retireItem(String id) async {
     final r = await _svc('catalog').post('/v1/items/$id/retire');

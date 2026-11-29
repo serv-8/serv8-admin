@@ -77,6 +77,27 @@ class _CatalogPageState extends State<CatalogPage> {
     }
   }
 
+  /// One step along `pipeline → live → retired`.
+  ///
+  /// The service owns the transition table and refuses an illegal move, so the
+  /// console never re-derives the ladder - it asks for the next step and
+  /// reports the refusal verbatim.
+  Future<void> _advance(CatalogItem item) async {
+    final client = AdminScope.of(context).client!;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await client.advanceLifecycle(item.id);
+      messenger.showSnackBar(
+        SnackBar(content: Text('${item.code} advanced.')),
+      );
+      setState(_reload);
+    } on AdminApiException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('Advance refused: ${e.operatorMessage}')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -102,7 +123,11 @@ class _CatalogPageState extends State<CatalogPage> {
             child: Column(
               children: [
                 for (final i in items)
-                  _ItemRow(item: i, onRetire: () => _retire(i)),
+                  _ItemRow(
+                    item: i,
+                    onAdvance: () => _advance(i),
+                    onRetire: () => _retire(i),
+                  ),
               ],
             ),
           ),
@@ -133,8 +158,13 @@ class _CatalogPageState extends State<CatalogPage> {
 }
 
 class _ItemRow extends StatelessWidget {
-  const _ItemRow({required this.item, required this.onRetire});
+  const _ItemRow({
+    required this.item,
+    required this.onAdvance,
+    required this.onRetire,
+  });
   final CatalogItem item;
+  final VoidCallback onAdvance;
   final VoidCallback onRetire;
 
   @override
@@ -174,6 +204,8 @@ class _ItemRow extends StatelessWidget {
           ),
           StateChip(item.lifecycle),
           const SizedBox(width: Sentin8Spacing.sm),
+          if (!retired)
+            TextButton(onPressed: onAdvance, child: const Text('Publish')),
           if (!retired)
             TextButton(onPressed: onRetire, child: const Text('Retire')),
         ],
