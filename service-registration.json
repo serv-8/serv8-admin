@@ -1,0 +1,47 @@
+{
+  "vertical": "serv8",
+  "services": [],
+  "apps": [
+    {
+      "slug": "admin",
+      "web_dir": "build/web",
+      "listing": {
+        "app_name": "Serv8:Admin",
+        "app_slug": "serv8-admin",
+        "description": "The definition and governance console: the service catalogue, its commitments and targets, process owners and their coverage, and the agent-autonomy ladder with promotion, demotion and suspension.",
+        "backend_url": "",
+        "supports_dcr": true,
+        "visibility": "public",
+        "status": "published",
+        "auth_mode": "staff",
+        "oauth_defaults": {
+          "grant_types": ["authorization_code", "refresh_token"],
+          "response_types": ["code"],
+          "token_endpoint_auth_method": "none",
+          "scopes": [
+            "openid",
+            "profile",
+            "email",
+            "offline_access",
+            "serv8:catalog:item:read",
+            "serv8:catalog:item:write",
+            "serv8:catalog:item:retire",
+            "serv8:catalog:sla:read",
+            "serv8:catalog:sla:write",
+            "serv8:catalog:calendar:write",
+            "serv8:agent:process:read",
+            "serv8:agent:process:write",
+            "serv8:agent:owner:read",
+            "serv8:agent:owner:write",
+            "serv8:agent:binding:read",
+            "serv8:agent:binding:write",
+            "serv8:agent:binding:promote",
+            "serv8:agent:binding:demote",
+            "serv8:agent:binding:suspend"
+          ],
+          "consent_required": false
+        }
+      }
+    }
+  ]
+}

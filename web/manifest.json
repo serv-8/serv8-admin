@@ -1,0 +1,12 @@
+{
+  "name": "Serv8:Admin",
+  "short_name": "Serv8:Admin",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#3D7EA6",
+  "theme_color": "#3D7EA6",
+  "description": "Serv8 - definition and governance console - catalogue, SLAs, calendars, process owners, agent bindings",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": []
+}
