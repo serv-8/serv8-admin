@@ -78,6 +78,24 @@ class AdminContext extends ChangeNotifier {
   /// native build can substitute the handoff flow.
   void signIn() => auth.signInWithAuth();
 
+  /// A BFF proxy client for one service, for the SDUI renderer.
+  ///
+  /// The shared [Sentin8SduiPage] needs a [BffApiClient] rather than the typed
+  /// [AdminClient], because it fetches a page DEFINITION the service owns and
+  /// this console has no model for. Built fresh each call so it always carries
+  /// the current session's CSRF token - a mutating widget action without it is
+  /// refused by the BFF, and a cached client from a previous session would
+  /// carry a token that no longer exists.
+  ///
+  /// @param service - The service leaf name, e.g. `ticket`.
+  /// @returns A client addressing `/proxy/{service}/...` on this env's BFF.
+  BffApiClient bffClientFor(String service) => BffApiClient(
+        bffBaseUrl: runtime.bffBaseUrl,
+        serviceName: service,
+        csrfToken: auth.csrfToken,
+        correlationId: _correlationId,
+      );
+
   Future<void> signOut() => auth.signOut();
 
   @override
