@@ -1,5 +1,7 @@
 # Serv8:Admin - Definition & Governance Console
 
+**Website: [serv.sentin8.dev](https://serv.sentin8.dev/)** - the product pages, the design of record per service, and the security model.
+
 ## Summary
 
 Serv8:Admin is the console where an operator sets the serv8 vertical's rules:
