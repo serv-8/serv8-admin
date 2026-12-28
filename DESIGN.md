@@ -86,7 +86,7 @@ and the coverage report always agree after a write.
 ## 10. Open Questions
 
 - **Definition import/export.** The catalogue service exposes a portable
-  document export/import (`S8-V-12`); wiring it into the console is a later
+  document export/import (``); wiring it into the console is a later
   story.
 - **Policy-set editing.** The Shield admin API is shared and available; the
   console does not yet surface it.
